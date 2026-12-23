@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video | Military Engineered</title>
+<meta name="description" content="Fighter jets, warships and weapons systems explained from first principles with clear 3D animation.">
+<meta property="og:title" content="Video | Military Engineered">
+<meta property="og:description" content="Fighter jets, warships and weapons systems explained from first principles with clear 3D animation.">
+<meta property="og:image" content="https://i.ytimg.com/vi/z7O1cYZXCZA/maxresdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17191c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=Roboto:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top"></header>
+<main id="main">
+<div id="v"></div>
+</main>
+<footer id="foot"></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+{
+  const P = new URLSearchParams(location.search), v = videoOf(P.get("v")) || VIDEOS[0];
+  const total = secs(v.length), start = Math.min(Math.max(parseInt(P.get("t")) || 0, 0), total);
+  const shorts = SHORTS.filter(s => s.video === v.id), url = "https://www.youtube.com/watch?v=" + v.id;
+  document.title = v.title + " | Military Engineered";
+  $("meta[name=description]").content = v.text[0];
+  $("#v").innerHTML = `<section class="watch"><div class="wrap"><h1>${esc(v.title)}</h1><div class="stage"><div class="player" id="player"><button class="play" id="play">${thumb(v.id)}<i>Play video</i></button></div>
+    <div class="chap"><h2>Chapters</h2><ol id="ch">${v.chapters.map(([t, n]) => `<li><button data-t="${secs(t)}"><time>${t}</time>${esc(n)}</button></li>`).join("")}</ol></div></div></div></section>
+    <div class="wrap band detail"><section><h2>What this video explains</h2>${v.text.map(t => `<p>${esc(t)}</p>`).join("")}<div class="acts"><a class="btn" href="${SUBSCRIBE}">Subscribe</a><a class="btn plain" href="${url}">Open on YouTube</a></div>
+    ${v.sources ? `<h2>Sources</h2><ul class="src">${v.sources.map(([n, u]) => `<li>${u ? `<a class="link" href="${esc(u)}">${esc(n)}</a>` : esc(n)}</li>`).join("")}</ul>` : ""}</section>
+    <aside><h2>Video info</h2><dl class="info"><div><dt>Published</dt><dd>${day(v.date)}</dd></div><div><dt>Length</dt><dd>${v.length}</dd></div><div><dt>Chapters</dt><dd>${v.chapters.length}</dd></div><div><dt>Machines</dt><dd>${v.machines.map(k => `<a class="link" href="library.html?machine=${k}">${MACHINES.find(m => m[0] === k)[1]}</a>`).join(", ")}</dd></div><div><dt>Credits</dt><dd>3D models and music are listed in the <a class="link" href="${url}">YouTube description</a></dd></div></dl>
+    ${shorts.length ? `<h2>Shorts from this video</h2><div class="pair">${shorts.map(s => shortCard(s)).join("")}</div>` : ""}</aside></div>
+    <section class="studio band"><div class="wrap"><div class="sect"><h2>More full breakdowns</h2><a class="link" href="library.html?show=videos">All videos</a></div><div class="grid">${VIDEOS.filter(x => x !== v).slice(0, 4).map(x => videoCard(x)).join("")}</div></div></section>`;
+  const light = t => { const b = [...document.querySelectorAll("#ch button")]; const i = b.findLastIndex(x => +x.dataset.t <= t); b.forEach((x, k) => { x.classList.toggle("on", k === i); k === i ? x.setAttribute("aria-current", "true") : x.removeAttribute("aria-current"); }); };
+  const play = t => {
+    light(t);
+    if (fromDisk) { location.href = url + "&t=" + t + "s"; return; }
+    $("#player").innerHTML = `<iframe src="${embed(v.id, t)}" title="${esc(v.title)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  };
+  light(start);
+  if (start) $("#play i").textContent = "Play from " + clock(start);
+  $("#play").onclick = () => play(start);
+  $("#ch").onclick = e => { const b = e.target.closest("button"); if (b) { play(+b.dataset.t); if (innerWidth < 900) $("#player").scrollIntoView({ block: "start" }); } };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Military Engineered: war machines explained in 3D</title>
+<meta name="description" content="Fighter jets, warships and weapons systems explained from first principles with clear 3D animation.">
+<meta property="og:title" content="Military Engineered: war machines explained in 3D">
+<meta property="og:description" content="Fighter jets, warships and weapons systems explained from first principles with clear 3D animation.">
+<meta property="og:image" content="https://i.ytimg.com/vi/z7O1cYZXCZA/maxresdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17191c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=Roboto:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top"></header>
+<main id="main">
+<section class="hero">
+<div class="wrap">
+<div class="copy">
+<h1>How do war machines actually work?</h1>
+<p class="lede">Fighter jets, warships and weapons systems, one machine at a time, explained from first principles in 3D.</p>
+<form class="find" action="library.html" role="search"><input id="q" name="q" type="search" placeholder="Search videos and chapters" aria-label="Search videos and chapters"><button aria-label="Search" id="go"></button></form>
+</div>
+<div class="jet">
+<svg viewBox="-345 14 690 606" role="img" aria-label="F-14 Tomcat seen from above. Its wings follow the slider.">
+<defs>
+<linearGradient id="l" x1="0" x2="1"><stop stop-color="#c6cacd"/><stop offset="1" stop-color="#a5aaaf"/></linearGradient>
+<linearGradient id="r" x1="0" x2="1"><stop stop-color="#8d9298"/><stop offset="1" stop-color="#747a81"/></linearGradient>
+<path id="wing" d="M-26-38H212Q226-36 226-20L224-4 60 40-26 54Z"/>
+<path id="half" d="M0 28C7 52 17 92 21 128 25 150 27 172 28 196L88 330Q94 344 92 372L82 408 78 470 74 560 70 592H40L36 556 20 574H0Z"/>
+<path id="stab" d="M70 462 162 556 164 586 150 590 70 556Z"/>
+</defs>
+<g fill="#0c0d0f" transform="translate(26 30)"><use href="#half"/><use href="#half" transform="scale(-1 1)"/><use href="#stab"/><use href="#stab" transform="scale(-1 1)"/><g transform="translate(82 335)"><use href="#wing" class="w"/></g><g transform="translate(-82 335) scale(-1 1)"><use href="#wing" class="w"/></g></g>
+<g fill="url(#r)"><use href="#stab"/><g transform="translate(82 335)"><g class="w"><use href="#wing"/><path d="M40 26 214-14M150-36 156-2" stroke="#5d6369" stroke-width="2" fill="none"/></g></g></g>
+<g transform="scale(-1 1)"><use href="#stab" fill="#b4b9bd"/><g transform="translate(82 335)"><g class="w"><use href="#wing" fill="#bcc0c4"/><path d="M40 26 214-14M150-36 156-2" stroke="#8b9095" stroke-width="2" fill="none"/></g></g></g>
+<use href="#half" fill="url(#r)"/><use href="#half" fill="url(#l)" transform="scale(-1 1)"/>
+<path d="M0 104C10 112 14 140 13 168 12 190 6 206 0 210-6 206-12 190-13 168-14 140-10 112 0 104Z" fill="#1d2226"/><path d="M-3 114C-9 128-10 160-7 184L-4 184C-6 160-5 130-1 114Z" fill="#6f7b84"/><path d="M-13 150H13M-13 172H13" stroke="#9aa0a5" stroke-width="2.5"/>
+<path d="M30 204 88 334M-30 204-88 334M36 250V540M-36 250V540M36 262H56M-36 262H-56" stroke="#5d6369" stroke-width="2" fill="none"/>
+<path d="M50 430 60 436 66 536 56 540Z" fill="#4d5257"/><path d="M-50 430-60 436-66 536-56 540Z" fill="#e0e3e5"/>
+<path d="M40 572H71L69 596H43ZM-40 572H-71L-69 596H-43Z" fill="#3b3f44"/>
+<circle cx="82" cy="335" r="6" fill="#ffcf1f"/><circle cx="-82" cy="335" r="6" fill="#ffcf1f"/>
+<path id="arc" fill="none" stroke="#e2262a" stroke-width="5"/>
+</svg>
+<div class="sweep"><label for="sw">Move the F-14's wings: <span id="deg">20°</span></label><span>20°</span><input type="range" id="sw" min="20" max="68" value="20"><span>68°</span><output id="say" for="sw"></output></div>
+</div>
+</div>
+<div class="wrap" style="display:block">
+<nav class="machines" id="machines" aria-label="Browse by machine"></nav>
+<div class="cols">
+<section><h2>Just published</h2><ul id="new"></ul></section>
+<section><h2>Jump into a chapter</h2><ul id="picks"></ul></section>
+<section><h2>The numbers</h2><ul id="figs"></ul></section>
+</div>
+</div>
+</section>
+<section class="studio band"><div class="wrap lead" id="lead"></div></section>
+<section class="band"><div class="wrap"><div class="sect"><h2>More full breakdowns</h2><a class="link" href="library.html?show=videos">All videos</a></div><div class="grid" id="more"></div></div></section>
+<section class="studio band"><div class="wrap"><div class="sect"><h2>Shorts: one idea, about a minute</h2><div class="arrows"><button id="prev" aria-label="Previous Shorts">←</button><button id="next" aria-label="Next Shorts">→</button></div></div><ul class="reel" id="reel" tabindex="0" aria-label="Shorts"></ul></div></section>
+<section class="join band"><div class="wrap"><h2>One machine at a time. Get the next one when it lands.</h2><a class="btn plain" id="sub">Subscribe on YouTube</a></div></section>
+</main>
+<footer id="foot"></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+{
+  $("#go").innerHTML = MAG;
+  $("#sub").href = SUBSCRIBE;
+  $("#machines").innerHTML = MACHINES.map(([k, n]) => `<a href="library.html?machine=${k}"><svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[k]}</svg>${n}</a>`).join("");
+  $("#new").innerHTML = SHORTS.map(s => ({ ...s, short: 1 })).concat(VIDEOS).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
+    .map(x => `<li><a href="${x.short ? "https://www.youtube.com/shorts/" + x.id : page(x.id)}"${x.short ? ` data-short="${x.id}" onclick="event.preventDefault()"` : ""}><b>${esc(x.title)}</b><span>${x.short ? "Short" : "Video"}, ${day(x.date)}</span></a></li>`).join("");
+  $("#picks").innerHTML = PICKS.map(([id, t]) => { const v = videoOf(id); return `<li><a href="${page(id, t)}"><b>${esc(chapterOf(v, t)[1])}</b><span>${t} in ${esc(v.title)}</span></a></li>`; }).join("");
+  $("#figs").innerHTML = FIGURES.map(([n, what, id, t]) => `<li><a class="fig" href="${page(id, t)}"><b>${n}</b><span>${esc(what)}</span></a></li>`).join("");
+  const [v, ...rest] = VIDEOS;
+  $("#lead").innerHTML = `<a class="shot" href="${page(v.id)}" aria-label="${esc(v.title)}">${thumb(v.id)}<time>${v.length}</time></a><div><p class="small mute">Latest video, ${day(v.date)}</p><h2><a href="${page(v.id)}">${esc(v.title)}</a></h2><p>${esc(v.text[0])}</p><div class="acts"><a class="btn plain" href="${page(v.id)}">Watch with chapters</a></div></div>`;
+  $("#more").innerHTML = rest.slice(0, 4).map(x => videoCard(x)).join("");
+  $("#reel").innerHTML = SHORTS.map(s => `<li>${shortCard(s)}</li>`).join("");
+  const move = n => $("#reel").scrollBy({ left: n * $("#reel").clientWidth * .8, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+  $("#prev").onclick = () => move(-1);
+  $("#next").onclick = () => move(1);
+
+  /* F-14: the wing is drawn unswept around its pivot, then turned by the slider angle */
+  const R = 246, at = a => [82 + R * Math.cos(a * Math.PI / 180), 335 + R * Math.sin(a * Math.PI / 180)];
+  const draw = a => {
+    document.querySelectorAll(".w").forEach(w => w.setAttribute("transform", `rotate(${a})`));
+    $("#deg").textContent = a + "°";
+    $("#say").textContent = a < 30 ? "Spread wide: enough lift to float onto a carrier at slow speed." : a > 58 ? "Swept back: the shape for Mach 2." : "In between, a 1960s “mechanical brain” picked the angle for the pilot.";
+    const [x, y] = at(20 - 6), [X, Y] = at(68 - 8);
+    $("#arc").setAttribute("d", `M${x} ${y}A${R} ${R} 0 0 1 ${X} ${Y}m13-14-13 14 19 2`);
+  };
+  $("#sw").oninput = e => draw(+e.target.value);
+  draw(+$("#sw").value);
+}
+</script>
+</body>
+</html>

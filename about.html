@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About | Military Engineered</title>
+<meta name="description" content="Fighter jets, warships and weapons systems explained from first principles with clear 3D animation.">
+<meta property="og:title" content="About | Military Engineered">
+<meta property="og:description" content="Fighter jets, warships and weapons systems explained from first principles with clear 3D animation.">
+<meta property="og:image" content="https://i.ytimg.com/vi/z7O1cYZXCZA/maxresdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17191c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=Roboto:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top"></header>
+<main id="main">
+<section class="libhead" style="padding-bottom:40px"><div class="wrap"><h1 style="margin:0">Military tech, explained in 3D</h1></div></section>
+<div class="wrap band detail"><section><h2>What the channel does</h2>
+<p>Military Engineered breaks down the engineering behind fighter jets, tanks, warships and weapons systems using clear 3D animation, so you can see the physics, not just hear about it.</p>
+<p>Swing wings, jet engines, armor, stealth, aircraft carriers: one machine at a time, explained from first principles. Built for curious minds, engineering students and aviation fans.</p>
+<p><b>No hype, no politics, just the engineering.</b></p>
+<div class="acts"><a class="btn" id="a1">Subscribe</a><a class="btn plain" href="library.html?show=videos">Browse the videos</a></div>
+<h2>How to read the videos</h2>
+<p>Accident scenes are 3D reconstructions, not actual footage. Values marked “our estimate” are the channel's own calculations. Where a video lists its sources, they are on its page here.</p>
+<h2>Found a mistake?</h2>
+<p>Leave a comment under the video on <a class="link" id="a2">YouTube</a> with the timestamp and, if you have one, a source.</p></section>
+<aside><h2>Machines so far</h2><ul class="rows" id="ml"></ul></aside></div>
+</main>
+<footer id="foot"></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+$("#a1").href = SUBSCRIBE; $("#a2").href = CHANNEL;
+$("#ml").innerHTML = MACHINES.map(([k, n]) => `<li><a style="grid-template-columns:44px 1fr;align-items:center" href="library.html?machine=${k}"><svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true">${ICONS[k]}</svg><b style="font-weight:500">${n}</b></a></li>`).join("");
+</script>
+</body>
+</html>
