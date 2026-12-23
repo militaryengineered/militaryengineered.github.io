@@ -52,8 +52,9 @@ async function fromApi() {
   for (const [id, it] of Object.entries(items)) {
     if (!it.comments) continue;
     try {
-      const r = await api("commentThreads", { part: "snippet", videoId: id, order: "relevance", maxResults: 20, textFormat: "plainText" });
-      it.top = r.items.map(t => { const c = t.snippet.topLevelComment, s = c.snippet; return { id: c.id, name: s.authorDisplayName, text: s.textDisplay, date: s.publishedAt.slice(0, 10), likes: s.likeCount }; });
+      const r = await api("commentThreads", { part: "snippet,replies", videoId: id, order: "relevance", maxResults: 20, textFormat: "plainText" });
+      const one = ({ id, snippet: s }) => ({ id, name: s.authorDisplayName, text: s.textDisplay, date: s.publishedAt.slice(0, 10), likes: s.likeCount });
+      it.top = r.items.map(t => ({ ...one(t.snippet.topLevelComment), ...(t.replies && { replies: t.replies.comments.map(one).sort((a, b) => a.date.localeCompare(b.date)) }) }));
     } catch (e) { if (e.status !== 403) throw e; }
   }
   const c = (await api("channels", { part: "statistics", id: CHANNEL_ID })).items[0].statistics;
