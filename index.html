@@ -61,7 +61,8 @@
 <section class="studio band"><div class="wrap lead" id="lead"></div></section>
 <section class="band"><div class="wrap"><div class="sect"><h2>More full breakdowns</h2><a class="link" href="library.html?show=videos">All videos</a></div><div class="grid" id="more"></div></div></section>
 <section class="studio band"><div class="wrap"><div class="sect"><h2>Shorts: one idea, about a minute</h2><div class="arrows"><button id="prev" aria-label="Previous Shorts">←</button><button id="next" aria-label="Next Shorts">→</button></div></div><ul class="reel" id="reel" tabindex="0" aria-label="Shorts"></ul></div></section>
-<section class="join band"><div class="wrap"><h2>One machine at a time. Get the next one when it lands.</h2><a class="btn plain" id="sub">Subscribe on YouTube</a></div></section>
+<section class="band" id="most" hidden><div class="wrap detail"><section><h2>Most watched</h2><ol class="rows rank" id="top5"></ol></section><aside><h2>The channel so far</h2><dl class="info" id="sofar"></dl><p class="small mute" id="upd" style="margin-top:10px"></p></aside></div></section>
+<section class="join band"><div class="wrap"><h2>One machine at a time. Get the next one when it lands.</h2><div class="acts" style="margin:0"><a class="btn plain" id="sub">Subscribe on YouTube</a><a class="btn plain" href="support.html">Other ways to help</a></div></div></section>
 </main>
 <footer id="foot"></footer>
 <script src="data.js"></script>
@@ -76,12 +77,23 @@
   $("#picks").innerHTML = PICKS.map(([id, t]) => { const v = videoOf(id); return `<li><a href="${page(id, t)}"><b>${esc(chapterOf(v, t)[1])}</b><span>${t} in ${esc(v.title)}</span></a></li>`; }).join("");
   $("#figs").innerHTML = FIGURES.map(([n, what, id, t]) => `<li><a class="fig" href="${page(id, t)}"><b>${n}</b><span>${esc(what)}</span></a></li>`).join("");
   const [v, ...rest] = VIDEOS;
-  $("#lead").innerHTML = `<a class="shot" href="${page(v.id)}" aria-label="${esc(v.title)}">${thumb(v.id)}<time>${v.length}</time></a><div><p class="small mute">Latest video, ${day(v.date)}</p><h2><a href="${page(v.id)}">${esc(v.title)}</a></h2><p>${esc(v.text[0])}</p><div class="acts"><a class="btn plain" href="${page(v.id)}">Watch with chapters</a></div></div>`;
+  $("#lead").innerHTML = `<a class="shot" href="${page(v.id)}" aria-label="${esc(v.title)}">${thumb(v.id)}<time>${v.length}</time></a><div><p class="small mute">Latest video, ${day(v.date)}</p><h2><a href="${page(v.id)}">${esc(v.title)}</a></h2>${nums(v.id)}<p style="margin-top:10px">${esc(v.text[0])}</p><div class="acts"><a class="btn plain" href="${page(v.id)}">Watch with chapters</a></div></div>`;
   $("#more").innerHTML = rest.slice(0, 4).map(x => videoCard(x)).join("");
   $("#reel").innerHTML = SHORTS.map(s => `<li>${shortCard(s)}</li>`).join("");
   const move = n => $("#reel").scrollBy({ left: n * $("#reel").clientWidth * .8, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
   $("#prev").onclick = () => move(-1);
   $("#next").onclick = () => move(1);
+
+  statsReady.then(ok => {
+    if (!ok) return;
+    const all = [...VIDEOS, ...SHORTS], sum = k => all.reduce((n, x) => n + (statOf(x.id)[k] || 0), 0).toLocaleString("en-US");
+    $("#top5").innerHTML = all.filter(x => statOf(x.id).views).sort((a, b) => statOf(b.id).views - statOf(a.id).views).slice(0, 6)
+      .map(x => { const s = !!x.video, inner = `<time>${statOf(x.id).views.toLocaleString("en-US")}</time><b>${esc(x.title)}</b><span>${s ? "Short" : "Full video"}</span>`; return `<li>${s ? `<button data-short="${x.id}">${inner}</button>` : `<a href="${page(x.id)}">${inner}</a>`}</li>`; }).join("");
+    $("#sofar").innerHTML = [["Views", sum("views")], ["Likes", sum("likes")], ["Comments", all.some(x => statOf(x.id).comments !== undefined) && sum("comments")], ["Subscribers", STATS.subscribers?.toLocaleString("en-US")], ["Full videos", VIDEOS.length], ["Shorts", SHORTS.length]]
+      .filter(x => x[1]).map(([k, n]) => `<div><dt>${k}</dt><dd>${n}</dd></div>`).join("");
+    $("#upd").textContent = "Views and likes from YouTube, updated " + new Date(STATS.updated).toLocaleString("en-GB", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + ".";
+    $("#most").hidden = false;
+  });
 
   /* F-14: the wing is drawn unswept around its pivot, then turned by the slider angle */
   const R = 246, at = a => [82 + R * Math.cos(a * Math.PI / 180), 335 + R * Math.sin(a * Math.PI / 180)];

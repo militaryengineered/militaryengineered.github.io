@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support | Military Engineered</title>
+<meta name="description" content="Free ways to help Military Engineered make the next breakdown.">
+<meta property="og:title" content="Support | Military Engineered">
+<meta property="og:description" content="Free ways to help Military Engineered make the next breakdown.">
+<meta property="og:image" content="https://i.ytimg.com/vi/z7O1cYZXCZA/maxresdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17191c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=Roboto:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top"></header>
+<main id="main">
+<section class="libhead" style="padding-bottom:40px"><div class="wrap"><h1>Help the next machine get made</h1><p style="margin:0;color:#cfd2d5;font-size:18px">Every video is free to watch. These cost nothing, and they help new people find the channel.</p></div></section>
+<div class="wrap band detail"><section class="ways">
+<div><h2>Subscribe</h2><p>You get the next breakdown when it lands, and YouTube learns who else might like it.</p><a class="btn" id="s1">Subscribe on YouTube</a></div>
+<div><h2>Share a video</h2><p>Send one to a friend who likes aircraft, or to a class or forum where the question comes up.</p><button class="btn plain" id="s2">Share the latest video</button></div>
+<div><h2>Pick the next machine</h2><p>Which machine should be taken apart next, and what about it puzzles you? Say so in a comment under the latest video.</p><a class="btn plain" id="s3">Suggest a machine</a></div>
+<div><h2>Catch a mistake</h2><p>If a number or a mechanism looks wrong, comment with the timestamp and a source.</p><a class="btn plain" href="library.html?show=videos">Find the video</a></div>
+</section>
+<aside><h2>Latest video</h2><div id="last"></div></aside></div>
+</main>
+<footer id="foot"></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+{
+  const v = VIDEOS[0];
+  $("#s1").href = SUBSCRIBE;
+  $("#s2").dataset.share = page(v.id); $("#s2").dataset.title = v.title;
+  $("#s3").href = "https://www.youtube.com/watch?v=" + v.id;
+  $("#last").innerHTML = videoCard(v);
+}
+</script>
+</body>
+</html>

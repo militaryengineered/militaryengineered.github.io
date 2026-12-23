@@ -32,12 +32,20 @@
   document.title = v.title + " | Military Engineered";
   $("meta[name=description]").content = v.text[0];
   $("#v").innerHTML = `<section class="watch"><div class="wrap"><h1>${esc(v.title)}</h1><div class="stage"><div class="player" id="player"><button class="play" id="play">${thumb(v.id)}<i>Play video</i></button></div>
-    <div class="chap"><h2>Chapters</h2><ol id="ch">${v.chapters.map(([t, n]) => `<li><button data-t="${secs(t)}"><time>${t}</time>${esc(n)}</button></li>`).join("")}</ol></div></div></div></section>
+    <div class="chap"><h2>Chapters</h2><ol id="ch">${v.chapters.map(([t, n]) => `<li><button data-t="${secs(t)}"><time>${t}</time>${esc(n)}</button></li>`).join("")}</ol></div></div><div class="under">${nums(v.id, "views likes comments")}<div class="acts"><a class="btn" href="${url}">Like on YouTube</a><button class="btn line" data-share="${page(v.id)}" data-title="${esc(v.title)}">Share</button></div></div></div></section>
     <div class="wrap band detail"><section><h2>What this video explains</h2>${v.text.map(t => `<p>${esc(t)}</p>`).join("")}<div class="acts"><a class="btn" href="${SUBSCRIBE}">Subscribe</a><a class="btn plain" href="${url}">Open on YouTube</a></div>
-    ${v.sources ? `<h2>Sources</h2><ul class="src">${v.sources.map(([n, u]) => `<li>${u ? `<a class="link" href="${esc(u)}">${esc(n)}</a>` : esc(n)}</li>`).join("")}</ul>` : ""}</section>
+    ${v.sources ? `<h2>Sources</h2><ul class="src">${v.sources.map(([n, u]) => `<li>${u ? `<a class="link" href="${esc(u)}">${esc(n)}</a>` : esc(n)}</li>`).join("")}</ul>` : ""}
+    <h2 id="ct">Comments</h2><div id="cs"><p>Questions, corrections and ideas for the next machine are all welcome under the video on YouTube.</p></div><div class="acts"><a class="btn plain" href="${url}">Write a comment on YouTube</a></div>
+    <p class="small mute" style="margin-top:26px">Enjoyed this one? <a class="link" href="support.html">Support the channel</a></p></section>
     <aside><h2>Video info</h2><dl class="info"><div><dt>Published</dt><dd>${day(v.date)}</dd></div><div><dt>Length</dt><dd>${v.length}</dd></div><div><dt>Chapters</dt><dd>${v.chapters.length}</dd></div><div><dt>Machines</dt><dd>${v.machines.map(k => `<a class="link" href="library.html?machine=${k}">${MACHINES.find(m => m[0] === k)[1]}</a>`).join(", ")}</dd></div><div><dt>Credits</dt><dd>3D models and music are listed in the <a class="link" href="${url}">YouTube description</a></dd></div></dl>
     ${shorts.length ? `<h2>Shorts from this video</h2><div class="pair">${shorts.map(s => shortCard(s)).join("")}</div>` : ""}</aside></div>
     <section class="studio band"><div class="wrap"><div class="sect"><h2>More full breakdowns</h2><a class="link" href="library.html?show=videos">All videos</a></div><div class="grid">${VIDEOS.filter(x => x !== v).slice(0, 4).map(x => videoCard(x)).join("")}</div></div></section>`;
+  statsReady.then(() => {
+    const { top, comments } = statOf(v.id);
+    if (!top?.length) return;
+    $("#ct").textContent = many(comments, "comment");
+    $("#cs").innerHTML = `<ul class="talk">${top.map(c => `<li><p class="small"><b>${esc(c.name)}</b> <a class="mute" href="${url}&lc=${encodeURIComponent(c.id)}">${day(c.date)}</a></p><p>${esc(c.text)}</p>${c.likes ? `<span class="small mute">${many(c.likes, "like")}</span>` : ""}</li>`).join("")}</ul>`;
+  });
   const light = t => { const b = [...document.querySelectorAll("#ch button")]; const i = b.findLastIndex(x => +x.dataset.t <= t); b.forEach((x, k) => { x.classList.toggle("on", k === i); k === i ? x.setAttribute("aria-current", "true") : x.removeAttribute("aria-current"); }); };
   const play = t => {
     light(t);

@@ -23,7 +23,7 @@
 <form class="find" id="f" role="search"><input id="q" name="q" type="search" placeholder="Try EMALS, intake or spine" aria-label="Search videos, chapters and Shorts"><button aria-label="Search" id="go"></button></form>
 <div class="tabs" id="tabs" role="group" aria-label="Show"></div></div></section>
 <div class="wrap">
-<div class="filters"><label for="m">Machine <select id="m"></select></label><label for="s">Sort <select id="s"><option value="new">Newest</option><option value="old">Oldest</option><option value="long">Longest</option></select></label><p class="small mute" id="n" role="status"></p></div>
+<div class="filters"><label for="m">Machine <select id="m"></select></label><label for="s">Sort <select id="s"><option value="new">Newest</option><option value="old">Oldest</option><option value="long">Longest</option><option value="top">Most viewed</option></select></label><p class="small mute" id="n" role="status"></p></div>
 <div id="out" style="min-height:40vh"></div>
 </div>
 </main>
@@ -47,7 +47,7 @@
       return t.split(re).map((p, i) => i % 2 ? `<mark>${esc(p)}</mark>` : esc(p)).join("");
     };
     const on = v => !st.machine || v.machines.includes(st.machine);
-    const sort = (a, len) => a.sort((x, y) => st.sort === "long" ? len(y) - len(x) : (st.sort === "old" ? 1 : -1) * x.date.localeCompare(y.date));
+    const sort = (a, len) => a.sort((x, y) => st.sort === "long" ? len(y) - len(x) : st.sort === "top" ? (statOf(y.id).views || 0) - (statOf(x.id).views || 0) : (st.sort === "old" ? 1 : -1) * x.date.localeCompare(y.date));
     const vids = sort(VIDEOS.filter(v => on(v) && hit(v.title, ...v.text)), v => secs(v.length));
     const shorts = sort(SHORTS.filter(s => on(videoOf(s.video)) && hit(s.title, s.text)), s => s.seconds);
     const chaps = sort(VIDEOS.filter(on), v => secs(v.length)).flatMap(v => v.chapters.filter(c => c[1] !== "Intro" && hit(c[1])).map(c => ({ v, c })));
@@ -73,6 +73,7 @@
   $("#tabs").onclick = e => { const b = e.target.closest("button"); if (b) { st.show = b.dataset.k; render(); $(`#tabs [data-k=${st.show}]`).focus(); } };
   $("#out").onclick = e => { if (e.target.id === "clear") { Object.assign(st, { q: "", machine: "", show: "all" }); $("#q").value = $("#m").value = ""; render(); } };
   render();
+  statsReady.then(() => { if (st.sort === "top") render(); });
 }
 </script>
 </body>
