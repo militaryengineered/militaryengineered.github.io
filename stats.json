@@ -20,12 +20,21 @@
      "name": "@whitey0-g3k",
      "text": "js wait for x15 rocket",
      "date": "2026-12-18",
-     "likes": 0
+     "likes": 0,
+     "replies": [
+      {
+       "id": "UgyefigNWBgEj_QotKx4AaABAg.Ae_PllJSvsGAe_yDKtJftT",
+       "name": "@MilitaryEngineered",
+       "text": "X-15 is on the list! Mach 6.7 with a rocket engine, that one deserves its own breakdown.",
+       "date": "2026-12-19",
+       "likes": 0
+      }
+     ]
     }
    ]
   },
   "SmBdJVguEHQ": {
-   "views": 1045,
+   "views": 1054,
    "likes": 6,
    "comments": 2,
    "top": [
@@ -34,7 +43,16 @@
      "name": "@dexdeny8145",
      "text": "The f14 is still the better one here",
      "date": "2026-12-20",
-     "likes": 0
+     "likes": 0,
+     "replies": [
+      {
+       "id": "UgxyxDPKCB9dPIcNMpN4AaABAg.AecqLAkYHSPAed75Y4fqcc",
+       "name": "@MilitaryEngineered",
+       "text": "In raw speed it's no contest: Mach 2.34 vs Mach 1.6. The F-35 traded that for stealth and sensors. Which would you rather fly?",
+       "date": "2026-12-20",
+       "likes": 0
+      }
+     ]
     }
    ]
   },
@@ -135,5 +153,5 @@
   }
  },
  "subscribers": 17,
- "updated": "2026-12-23T14:44:07.131Z"
+ "updated": "2026-12-23T14:46:33.642Z"
 }
