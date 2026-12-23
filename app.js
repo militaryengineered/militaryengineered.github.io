@@ -36,18 +36,10 @@ document.addEventListener("click", async e => {
   } catch (err) { if (err.name !== "AbortError") prompt("Copy this link", url); }
 });
 
-/* Coloured share buttons. A video shares its YouTube link, so the post shows that video's own title and picture. */
-const NETS = [
-  ["Facebook", "#4267b2", u => `https://www.facebook.com/sharer/sharer.php?u=${u}`, "M9.5 16V8.7h2.4l.36-2.85H9.5V4.03c0-.82.23-1.38 1.41-1.38h1.5V.1A20 20 0 0 0 10.22 0C8.05 0 6.56 1.33 6.56 3.76v2.1H4.1V8.7h2.46V16z"],
-  ["X", "#000", (u, t) => `https://x.com/intent/post?url=${u}&text=${t}`, "M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"],
-  ["LinkedIn", "#0077b5", u => `https://www.linkedin.com/sharing/share-offsite/?url=${u}`, "M4.943 13.394V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"],
-  ["Pinterest", "#cb2027", (u, t, i) => `https://www.pinterest.com/pin/create/button/?url=${u}&media=${i}&description=${t}`, "M8 0a8 8 0 0 0-2.915 15.452c-.07-.633-.134-1.606.027-2.297.146-.625.938-3.977.938-3.977s-.239-.479-.239-1.187c0-1.113.645-1.943 1.448-1.943.682 0 1.012.512 1.012 1.127 0 .686-.437 1.712-.663 2.663-.188.796.4 1.446 1.185 1.446 1.422 0 2.515-1.5 2.515-3.664 0-1.915-1.377-3.254-3.342-3.254-2.276 0-3.612 1.707-3.612 3.471 0 .688.265 1.425.595 1.826a.24.24 0 0 1 .056.23c-.061.252-.196.796-.222.907-.035.146-.116.177-.268.107-1-.465-1.624-1.926-1.624-3.1 0-2.523 1.834-4.84 5.286-4.84 2.775 0 4.932 1.977 4.932 4.62 0 2.757-1.739 4.976-4.151 4.976-.811 0-1.573-.421-1.834-.919l-.498 1.902c-.181.695-.669 1.566-.995 2.097A8 8 0 1 0 8 0"],
-];
-const glyph = d => `<svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
-const shares = (url, title, img) => `<div class="share" role="group" aria-label="Share">${NETS.map(([n, c, to, d]) =>
-  `<a style="background:${c}" href="${esc(to(...[url, title, img].map(encodeURIComponent)))}" target="_blank" rel="noopener" aria-label="Share on ${n}" title="${n}">${glyph(d)}</a>`).join("")}<button data-share="${esc(url)}" data-title="${esc(title)}" aria-label="Share or copy the link" title="Share or copy the link">${glyph("M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5")}</button></div>`;
-const big = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-const shareVideo = v => shares("https://www.youtube.com/watch?v=" + v.id, v.title, big(v.id));
+/* YouTube button opens the channel; Share sends that video's own YouTube link */
+const glyph = (d, s = 18) => `<svg viewBox="0 0 16 16" width="${s}" height="${s}" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+const shares = (url, title) => `<div class="share"><a href="${CHANNEL}" target="_blank" rel="noopener" aria-label="YouTube channel" title="YouTube channel">${glyph("M3.2 2.4h9.6A3.2 3.2 0 0 1 16 5.6v4.8a3.2 3.2 0 0 1-3.2 3.2H3.2A3.2 3.2 0 0 1 0 10.4V5.6a3.2 3.2 0 0 1 3.2-3.2zm3.2 2.7v5.8L11.3 8z", 24)}</a><button data-share="${esc(url)}" data-title="${esc(title)}" aria-label="Share or copy the link" title="Share or copy the link">${glyph("M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5")}</button></div>`;
+const shareVideo = v => shares("https://www.youtube.com/watch?v=" + v.id, v.title);
 
 const thumb = (id, alt = "") => `<img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt="${esc(alt)}" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'">`;
 const tall = id => `<img src="https://i.ytimg.com/vi/${id}/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'">`;
@@ -63,7 +55,7 @@ const machine = k => `<img src="img/${k}.webp" width="640" height="360" alt="">`
   const nav = [["library.html?show=videos","Videos"],["library.html?show=shorts","Shorts"],["library.html?show=chapters","Chapters"],["about.html","About"],["support.html","Support"]];
   $("#top").innerHTML = `<div class="wrap"><a class="logo" href="index.html">${LOGO}Military Engineered</a><nav aria-label="Main">${nav.map(([h, n]) =>
     `<a href="${h}"${(here.startsWith("library") && h.includes("show=" + tab)) || h === here ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav><a class="btn" href="${SUBSCRIBE}">Subscribe</a></div>`;
-  $("#foot").innerHTML = `<div class="wrap"><div><a class="logo" href="index.html">${LOGO}Military Engineered</a><p>Military tech, explained in 3D.<br>No hype, no politics, just the engineering.</p>${shares("https://militaryengineered.github.io/", "Military Engineered: war machines explained in 3D", big("z7O1cYZXCZA"))}</div>
+  $("#foot").innerHTML = `<div class="wrap"><div><a class="logo" href="index.html">${LOGO}Military Engineered</a><p>Military tech, explained in 3D.<br>No hype, no politics, just the engineering.</p>${shares("https://militaryengineered.github.io/", "Military Engineered: war machines explained in 3D")}</div>
     <div><h2>Watch</h2><ul>${nav.slice(0, 3).map(([h, n]) => `<li><a href="${h}">${n}</a></li>`).join("")}</ul></div>
     <div><h2>Machines</h2><ul>${MACHINES.map(([k, n]) => `<li><a href="library.html?machine=${k}">${n}</a></li>`).join("")}</ul></div>
     <div><h2>Channel</h2><ul><li><a href="about.html">About</a></li><li><a href="${CHANNEL}">YouTube</a></li><li><a href="${SUBSCRIBE}">Subscribe</a></li><li><a href="support.html">Support</a></li></ul></div>
@@ -84,6 +76,6 @@ document.addEventListener("click", e => {
   }
   d.setAttribute("aria-label", s.title);
   d.innerHTML = `<iframe src="${embed(s.id)}" title="${esc(s.title)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    <div class="in"><h2>${esc(s.title)}</h2>${nums(s.id, "views likes comments")}<div class="acts"><a class="btn" href="${page(v.id)}">Watch the full video</a><a class="btn line" href="https://www.youtube.com/shorts/${s.id}">Comment</a><button class="btn line close">Close</button></div>${shares("https://www.youtube.com/shorts/" + s.id, s.title, `https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`)}</div>`;
+    <div class="in"><h2>${esc(s.title)}</h2>${nums(s.id, "views likes comments")}<div class="acts"><a class="btn" href="${page(v.id)}">Watch the full video</a><a class="btn line" href="https://www.youtube.com/shorts/${s.id}">Comment</a><button class="btn line close">Close</button></div>${shares("https://www.youtube.com/shorts/" + s.id, s.title)}</div>`;
   d.showModal();
 });
