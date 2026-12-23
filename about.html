@@ -28,7 +28,26 @@
 <h2>How to read the videos</h2>
 <p>Accident scenes are 3D reconstructions, not actual footage. Values marked “our estimate” are the channel's own calculations. Where a video lists its sources, they are on its page here.</p>
 <h2>Found a mistake?</h2>
-<p>Leave a comment under the video on <a class="link" id="a2">YouTube</a> with the timestamp and, if you have one, a source.</p></section>
+<p>Leave a comment under the video on <a class="link" id="a2">YouTube</a> with the timestamp and, if you have one, a source.</p>
+<h2 id="credits">3D model credits</h2>
+<p>The machine pictures on this site are Blender renders. They use these models, recoloured, cut or relit:</p>
+<ul class="src">
+<li>F-14 with moving wings: <a class="link" href="https://sketchfab.com/3d-models/grumman-f-14b-tomcat-50285312fae748b3811b9cb7804cab29">Grumman F-14B Tomcat</a> by KOG_THORNS, CC BY 4.0</li>
+<li>F-14 in the machine list: <a class="link" href="https://sketchfab.com/3d-models/f-14-tomcat-top-gun-gear-up-downloadable-9d2d0c87539046aa8c2198fcc47cdcf8">F-14 Tomcat Top Gun (Gear UP)</a> by dwsd, CC BY 4.0</li>
+<li>F-35: <a class="link" href="https://sketchfab.com/3d-models/f-35a-lightning-ii-a06d6113cfb44a0aa7b8f17106aca9c4">F-35A Lightning II</a> by shangus930, CC BY 4.0</li>
+<li>Harrier: <a class="link" href="https://www.thingiverse.com/thing:7085500">AV-8B harrier &amp; TAV-8B</a> by pershing1945, CC BY-SA 4.0. The Harrier picture is shared under the same licence.</li>
+<li>Ejection seat: <a class="link" href="https://sketchfab.com/3d-models/none-40449e8888d541fbad2bc0daf594f076">STAPAC ASSY ACES II EJECTION SEAT</a> by punchoutnd, Martin baker ejection seat by aniket210696 and Martin Baker Mark V ejection seat by alban, CC BY 4.0</li>
+</ul>
+<h2>Footage on the home page</h2>
+<p>All of it is real, public domain footage from the US military, via Wikimedia Commons:</p>
+<ul class="src">
+<li>USS Tripoli F-35 flight ops: NAVCENT Public Affairs</li>
+<li>F-16 and F-35 takeoffs: US Air Force video by Airman 1st Class Holly Leonard</li>
+<li>CVW-5 flyover, Iwakuni: US Navy video by Petty Officer 1st Class Ryre Arciaga</li>
+<li>VMFA-211 arrives at Iwakuni: US Marine Corps video by Staff Sgt. Shannon Doherty</li>
+</ul>
+<p class="small mute">The appearance of US Department of Defense visual information does not imply or constitute DoD endorsement.</p>
+<p class="small mute">Model licences: <a class="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a class="link" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></section>
 <aside><h2>Machines so far</h2><ul class="rows" id="ml"></ul></aside></div>
 </main>
 <footer id="foot"></footer>
@@ -36,7 +55,7 @@
 <script src="app.js"></script>
 <script>
 $("#a1").href = SUBSCRIBE; $("#a2").href = CHANNEL;
-$("#ml").innerHTML = MACHINES.map(([k, n]) => `<li><a style="grid-template-columns:44px 1fr;align-items:center" href="library.html?machine=${k}"><svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true">${ICONS[k]}</svg><b style="font-weight:500">${n}</b></a></li>`).join("");
+$("#ml").innerHTML = MACHINES.map(([k, n]) => `<li><a style="grid-template-columns:88px 1fr;align-items:center" href="library.html?machine=${k}">${machine(k)}<b style="font-weight:500">${n}</b></a></li>`).join("");
 </script>
 </body>
 </html>

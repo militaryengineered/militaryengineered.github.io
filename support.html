@@ -22,7 +22,7 @@
 <section class="libhead" style="padding-bottom:40px"><div class="wrap"><h1>Help the next machine get made</h1><p style="margin:0;color:#cfd2d5;font-size:18px">Every video is free to watch. These cost nothing, and they help new people find the channel.</p></div></section>
 <div class="wrap band detail"><section class="ways">
 <div><h2>Subscribe</h2><p>You get the next breakdown when it lands, and YouTube learns who else might like it.</p><a class="btn" id="s1">Subscribe on YouTube</a></div>
-<div><h2>Share a video</h2><p>Send one to a friend who likes aircraft, or to a class or forum where the question comes up.</p><button class="btn plain" id="s2">Share the latest video</button></div>
+<div><h2>Share a video</h2><p>Send one to a friend who likes aircraft, or to a class or forum where the question comes up.</p><div id="s2"></div></div>
 <div><h2>Pick the next machine</h2><p>Which machine should be taken apart next, and what about it puzzles you? Say so in a comment under the latest video.</p><a class="btn plain" id="s3">Suggest a machine</a></div>
 <div><h2>Catch a mistake</h2><p>If a number or a mechanism looks wrong, comment with the timestamp and a source.</p><a class="btn plain" href="library.html?show=videos">Find the video</a></div>
 </section>
@@ -35,7 +35,7 @@
 {
   const v = VIDEOS[0];
   $("#s1").href = SUBSCRIBE;
-  $("#s2").dataset.share = page(v.id); $("#s2").dataset.title = v.title;
+  $("#s2").innerHTML = shareVideo(v);
   $("#s3").href = "https://www.youtube.com/watch?v=" + v.id;
   $("#last").innerHTML = videoCard(v);
 }

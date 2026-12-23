@@ -15,11 +15,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=Roboto:wght@300;400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top"></header>
 <main id="main">
 <section class="hero">
+<div class="first">
+<video id="bg" muted loop playsinline preload="none" poster="img/hero.webp" aria-hidden="true" tabindex="-1"></video>
 <div class="wrap">
 <div class="copy">
 <h1>How do war machines actually work?</h1>
@@ -27,27 +29,11 @@
 <form class="find" action="library.html" role="search"><input id="q" name="q" type="search" placeholder="Search videos and chapters" aria-label="Search videos and chapters"><button aria-label="Search" id="go"></button></form>
 </div>
 <div class="jet">
-<svg viewBox="-345 14 690 606" role="img" aria-label="F-14 Tomcat seen from above. Its wings follow the slider.">
-<defs>
-<linearGradient id="l" x1="0" x2="1"><stop stop-color="#c6cacd"/><stop offset="1" stop-color="#a5aaaf"/></linearGradient>
-<linearGradient id="r" x1="0" x2="1"><stop stop-color="#8d9298"/><stop offset="1" stop-color="#747a81"/></linearGradient>
-<path id="wing" d="M-26-38H212Q226-36 226-20L224-4 60 40-26 54Z"/>
-<path id="half" d="M0 28C7 52 17 92 21 128 25 150 27 172 28 196L88 330Q94 344 92 372L82 408 78 470 74 560 70 592H40L36 556 20 574H0Z"/>
-<path id="stab" d="M70 462 162 556 164 586 150 590 70 556Z"/>
-</defs>
-<g fill="#0c0d0f" transform="translate(26 30)"><use href="#half"/><use href="#half" transform="scale(-1 1)"/><use href="#stab"/><use href="#stab" transform="scale(-1 1)"/><g transform="translate(82 335)"><use href="#wing" class="w"/></g><g transform="translate(-82 335) scale(-1 1)"><use href="#wing" class="w"/></g></g>
-<g fill="url(#r)"><use href="#stab"/><g transform="translate(82 335)"><g class="w"><use href="#wing"/><path d="M40 26 214-14M150-36 156-2" stroke="#5d6369" stroke-width="2" fill="none"/></g></g></g>
-<g transform="scale(-1 1)"><use href="#stab" fill="#b4b9bd"/><g transform="translate(82 335)"><g class="w"><use href="#wing" fill="#bcc0c4"/><path d="M40 26 214-14M150-36 156-2" stroke="#8b9095" stroke-width="2" fill="none"/></g></g></g>
-<use href="#half" fill="url(#r)"/><use href="#half" fill="url(#l)" transform="scale(-1 1)"/>
-<path d="M0 104C10 112 14 140 13 168 12 190 6 206 0 210-6 206-12 190-13 168-14 140-10 112 0 104Z" fill="#1d2226"/><path d="M-3 114C-9 128-10 160-7 184L-4 184C-6 160-5 130-1 114Z" fill="#6f7b84"/><path d="M-13 150H13M-13 172H13" stroke="#9aa0a5" stroke-width="2.5"/>
-<path d="M30 204 88 334M-30 204-88 334M36 250V540M-36 250V540M36 262H56M-36 262H-56" stroke="#5d6369" stroke-width="2" fill="none"/>
-<path d="M50 430 60 436 66 536 56 540Z" fill="#4d5257"/><path d="M-50 430-60 436-66 536-56 540Z" fill="#e0e3e5"/>
-<path d="M40 572H71L69 596H43ZM-40 572H-71L-69 596H-43Z" fill="#3b3f44"/>
-<circle cx="82" cy="335" r="6" fill="#ffcf1f"/><circle cx="-82" cy="335" r="6" fill="#ffcf1f"/>
-<path id="arc" fill="none" stroke="#e2262a" stroke-width="5"/>
-</svg>
-<div class="sweep"><label for="sw">Move the F-14's wings: <span id="deg">20°</span></label><span>20°</span><input type="range" id="sw" min="20" max="68" value="20"><span>68°</span><output id="say" for="sw"></output></div>
+<img id="f14" src="img/f14/20.webp" srcset="img/f14/20.webp 1000w, img/f14/hi/20.webp 1600w" sizes="(max-width:860px) 92vw, 600px" width="1000" height="850" alt="3D render of an F-14 Tomcat seen from above. Its wings follow the slider." fetchpriority="high">
+<div class="sweep"><label for="sw">Move the F-14's wings: <span id="deg">20°</span></label><span>20°</span><input type="range" id="sw" min="20" max="68" step="2" value="20"><span>68°</span><output id="say" for="sw"></output></div>
 </div>
+</div>
+<button id="bgp" class="small" hidden>Pause background</button>
 </div>
 <div class="wrap" style="display:block">
 <nav class="machines" id="machines" aria-label="Browse by machine"></nav>
@@ -70,8 +56,17 @@
 <script>
 {
   $("#go").innerHTML = MAG;
+  /* Real footage behind the headline. People who ask for less motion or less data get a still picture. */
+  const bg = $("#bg"), bgp = $("#bgp");
+  bg.onplaying = () => { bgp.hidden = false; bgp.textContent = "Pause background"; };
+  bg.onpause = () => bgp.textContent = "Play background";
+  bgp.onclick = () => bg.paused ? bg.play() : bg.pause();
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches && !navigator.connection?.saveData) {
+    bg.src = innerWidth < 800 ? "img/hero-small.mp4" : "img/hero.mp4";
+    bg.play().catch(() => {});
+  }
   $("#sub").href = SUBSCRIBE;
-  $("#machines").innerHTML = MACHINES.map(([k, n]) => `<a href="library.html?machine=${k}"><svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[k]}</svg>${n}</a>`).join("");
+  $("#machines").innerHTML = MACHINES.map(([k, n]) => `<a href="library.html?machine=${k}">${machine(k)}<span>${n}</span></a>`).join("");
   $("#new").innerHTML = SHORTS.map(s => ({ ...s, short: 1 })).concat(VIDEOS).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
     .map(x => `<li><a href="${x.short ? "https://www.youtube.com/shorts/" + x.id : page(x.id)}"${x.short ? ` data-short="${x.id}" onclick="event.preventDefault()"` : ""}><b>${esc(x.title)}</b><span>${x.short ? "Short" : "Video"}, ${day(x.date)}</span></a></li>`).join("");
   $("#picks").innerHTML = PICKS.map(([id, t]) => { const v = videoOf(id); return `<li><a href="${page(id, t)}"><b>${esc(chapterOf(v, t)[1])}</b><span>${t} in ${esc(v.title)}</span></a></li>`; }).join("");
@@ -89,21 +84,22 @@
     const all = [...VIDEOS, ...SHORTS], sum = k => all.reduce((n, x) => n + (statOf(x.id)[k] || 0), 0).toLocaleString("en-US");
     $("#top5").innerHTML = all.filter(x => statOf(x.id).views).sort((a, b) => statOf(b.id).views - statOf(a.id).views).slice(0, 6)
       .map(x => { const s = !!x.video, inner = `<time>${statOf(x.id).views.toLocaleString("en-US")}</time><b>${esc(x.title)}</b><span>${s ? "Short" : "Full video"}</span>`; return `<li>${s ? `<button data-short="${x.id}">${inner}</button>` : `<a href="${page(x.id)}">${inner}</a>`}</li>`; }).join("");
-    $("#sofar").innerHTML = [["Views", sum("views")], ["Likes", sum("likes")], ["Comments", all.some(x => statOf(x.id).comments !== undefined) && sum("comments")], ["Subscribers", STATS.subscribers?.toLocaleString("en-US")], ["Full videos", VIDEOS.length], ["Shorts", SHORTS.length]]
+    $("#sofar").innerHTML = [["Views", sum("views")], ["Likes", sum("likes")], ["Comments", all.some(x => statOf(x.id).comments !== undefined) && sum("comments")], ["Full videos", VIDEOS.length], ["Shorts", SHORTS.length]]
       .filter(x => x[1]).map(([k, n]) => `<div><dt>${k}</dt><dd>${n}</dd></div>`).join("");
     $("#upd").textContent = "Views and likes from YouTube, updated " + new Date(STATS.updated).toLocaleString("en-GB", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + ".";
     $("#most").hidden = false;
   });
 
-  /* F-14: the wing is drawn unswept around its pivot, then turned by the slider angle */
-  const R = 246, at = a => [82 + R * Math.cos(a * Math.PI / 180), 335 + R * Math.sin(a * Math.PI / 180)];
+  /* F-14: one Blender render for every 2 degrees of sweep, fetched once the page has settled */
+  const shots = {}, f14 = $("#f14");
   const draw = a => {
-    document.querySelectorAll(".w").forEach(w => w.setAttribute("transform", `rotate(${a})`));
+    if (shots[a]?.complete) { f14.removeAttribute("srcset"); f14.src = shots[a].src; }
     $("#deg").textContent = a + "°";
     $("#say").textContent = a < 30 ? "Spread wide: enough lift to float onto a carrier at slow speed." : a > 58 ? "Swept back: the shape for Mach 2." : "In between, a 1960s “mechanical brain” picked the angle for the pilot.";
-    const [x, y] = at(20 - 6), [X, Y] = at(68 - 8);
-    $("#arc").setAttribute("d", `M${x} ${y}A${R} ${R} 0 0 1 ${X} ${Y}m13-14-13 14 19 2`);
   };
+  const load = () => { const dir = f14.currentSrc.includes("/hi/") ? "img/f14/hi/" : "img/f14/"; for (let a = 20; a <= 68; a += 2) if (!shots[a]) { const i = shots[a] = new Image(); i.onload = () => +$("#sw").value === a && draw(a); i.src = `${dir}${a}.webp`; } };
+  addEventListener("load", () => setTimeout(load, 600));
+  $("#sw").addEventListener("pointerdown", load); $("#sw").addEventListener("focus", load);
   $("#sw").oninput = e => draw(+e.target.value);
   draw(+$("#sw").value);
 }

@@ -32,7 +32,7 @@
   document.title = v.title + " | Military Engineered";
   $("meta[name=description]").content = v.text[0];
   $("#v").innerHTML = `<section class="watch"><div class="wrap"><h1>${esc(v.title)}</h1><div class="stage"><div class="player" id="player"><button class="play" id="play">${thumb(v.id)}<i>Play video</i></button></div>
-    <div class="chap"><h2>Chapters</h2><ol id="ch">${v.chapters.map(([t, n]) => `<li><button data-t="${secs(t)}"><time>${t}</time>${esc(n)}</button></li>`).join("")}</ol></div></div><div class="under">${nums(v.id, "views likes comments")}<div class="acts"><a class="btn" href="${url}">Like on YouTube</a><button class="btn line" data-share="${page(v.id)}" data-title="${esc(v.title)}">Share</button></div></div></div></section>
+    <div class="chap"><h2>Chapters</h2><ol id="ch">${v.chapters.map(([t, n]) => `<li><button data-t="${secs(t)}"><time>${t}</time>${esc(n)}</button></li>`).join("")}</ol></div></div><div class="under">${nums(v.id, "views likes comments")}<div class="acts"><a class="btn" href="${url}">Like on YouTube</a></div>${shareVideo(v)}</div></div></section>
     <div class="wrap band detail"><section><h2>What this video explains</h2>${v.text.map(t => `<p>${esc(t)}</p>`).join("")}<div class="acts"><a class="btn" href="${SUBSCRIBE}">Subscribe</a><a class="btn plain" href="${url}">Open on YouTube</a></div>
     ${v.sources ? `<h2>Sources</h2><ul class="src">${v.sources.map(([n, u]) => `<li>${u ? `<a class="link" href="${esc(u)}">${esc(n)}</a>` : esc(n)}</li>`).join("")}</ul>` : ""}
     <h2 id="ct">Comments</h2><div id="cs"><p>Questions, corrections and ideas for the next machine are all welcome under the video on YouTube.</p></div><div class="acts"><a class="btn plain" href="${url}">Write a comment on YouTube</a></div>
