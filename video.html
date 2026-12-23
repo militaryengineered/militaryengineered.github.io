@@ -44,7 +44,8 @@
     const { top, comments } = statOf(v.id);
     if (!top?.length) return;
     $("#ct").textContent = many(comments, "comment");
-    $("#cs").innerHTML = `<ul class="talk">${top.map(c => `<li><p class="small"><b>${esc(c.name)}</b> <a class="mute" href="${url}&lc=${encodeURIComponent(c.id)}">${day(c.date)}</a></p><p>${esc(c.text)}</p>${c.likes ? `<span class="small mute">${many(c.likes, "like")}</span>` : ""}</li>`).join("")}</ul>`;
+    const talk = list => `<ul class="talk">${list.map(c => `<li><p class="small"><b>${esc(c.name)}</b> <a class="mute" href="${url}&lc=${encodeURIComponent(c.id)}">${day(c.date)}</a></p><p>${esc(c.text)}</p>${c.likes ? `<span class="small mute">${many(c.likes, "like")}</span>` : ""}${c.replies ? talk(c.replies) : ""}</li>`).join("")}</ul>`;
+    $("#cs").innerHTML = talk(top);
   });
   const light = t => { const b = [...document.querySelectorAll("#ch button")]; const i = b.findLastIndex(x => +x.dataset.t <= t); b.forEach((x, k) => { x.classList.toggle("on", k === i); k === i ? x.setAttribute("aria-current", "true") : x.removeAttribute("aria-current"); }); };
   const play = t => {
