@@ -11,9 +11,33 @@ const MACHINES = [
   ["harrier", "Harrier"],
   ["carrier", "Aircraft carrier"],
   ["seat", "Ejection seat"],
+  ["talon", "Talon Blue"],
 ];
 
 const VIDEOS = [
+  {
+    id: "dxHW0sJHBFI",
+    title: "Why Did This Stealth Jet Lose Before It Ever Flew?",
+    date: "2026-12-24", length: "5:28", machines: ["talon", "carrier"],
+    text: [
+      "Northrop Grumman's YFQ-48A Talon Blue flew by itself in 2026, after its maker had already lost the US Air Force's robot wingman contest twice. Now Britain's Royal Navy plans to launch it from an aircraft carrier. So what did Northrop change, and why does this new jet look so much like one it kept secret in 1982?",
+      "We look at how losing on price led to a jet with about half the parts, a business-jet engine family and borrowed landing gear, why the intake sits on its back, how a ski-jump ramp gets a jet flying below its normal takeoff speed, and the strange aircraft nicknamed the Whale: Tacit Blue.",
+      "Talon Blue, Tacit Blue and the ships are our own models, built from public photos, so sizes and fine details are approximate. Shots marked “Illustration” show things that have not happened or have not been published.",
+    ],
+    chapters: [["0:00","The jet that lost twice"],["0:30","Robot wingmen"],["1:11","How to make a stealth jet cheaper"],["2:00","Borrowed parts and a business-jet engine"],["2:22","Why the intake is on its back"],["3:06","The second loss"],["3:23","Off a ship with no catapult"],["4:09","The secret jet of 1982"],["5:05","What Northrop was really building"]],
+    sources: [
+      ["Northrop Grumman, first Talon Blue flight (announced 3 October 2026)", "https://news.northropgrumman.com/autonomous-systems/northrop-grumman-advances-autonomous-airpower-with-first-talon-blue-flight"],
+      ["Breaking Defense, December 2025 (parts, weight and build-time figures are company claims)", "https://breakingdefense.com/2025/12/project-talon-northrop-unveils-new-loyal-wingman-drone-design/"],
+      ["Breaking Defense, June 2026", "https://breakingdefense.com/2026/06/air-force-cca-drone-wingman-anduril-general-atomics-selection/"],
+      ["The Aviationist, December 2026 (Royal Navy trial)", "https://theaviationist.com/2026/12/07/royal-navy-yfq-48-project-vanquish/"],
+      ["RTX, engine family and flight hours", "https://www.rtx.com/news/news-center/2026/04/17/rtxs-pratt-whitney-engine-powers-northrop-grummans-yfq-48a-talon-blue-autonom"],
+      ["NASA, fasteners in composite structures", "https://ntrs.nasa.gov/citations/20205001520"],
+      ["NASA, top-mounted intakes", "https://ntrs.nasa.gov/citations/19820035677"],
+      ["USNI Proceedings, “Ski Jump into the Future”", "https://www.usni.org/magazines/proceedings/1995/september/ski-jump-future"],
+      ["Air & Space Forces Magazine, Tacit Blue", "https://www.airandspaceforces.com/article/0896tacit/"],
+      ["The War Zone", "https://www.twz.com/news-features/talon-emerges-from-the-shadows"],
+    ],
+  },
   {
     id: "SmBdJVguEHQ",
     title: "Why Can't the F-35 Fly as Fast as the F-14?",
@@ -93,6 +117,7 @@ const VIDEOS = [
 ];
 
 const SHORTS = [
+  { id: "3alXLCROSPs", video: "dxHW0sJHBFI", date: "2026-12-24", seconds: 32, title: "How Do You Launch a Jet That's Too Slow to Fly?", text: "A ski-jump ramp can throw a jet into the air before its wings can hold it up. The Royal Navy plans to try it with Talon Blue." },
   { id: "XI-OdG_SPwY", video: "SmBdJVguEHQ", date: "2026-12-22", seconds: 42, title: "Why Can the F-35 Only Go Fast for Seconds?", text: "In 2011 tests, the F-35's stealth coating bubbled after repeated supersonic runs. So the jet flies on a timer at high speed." },
   { id: "lAybCaAYg5U", video: "SmBdJVguEHQ", date: "2026-12-19", seconds: 46, title: "Is This Bump Why the F-35 Is Slow?", text: "That bump in front of the F-35's intake replaces moving ramps and gaps with zero moving parts." },
   { id: "P9LTWwHpuBI", video: "SmBdJVguEHQ", date: "2026-12-18", seconds: 42, title: "Why Is a 1970 Jet Faster Than the F-35?", text: "The F-35 tops out at Mach 1.6. The F-14 Tomcat, first flown in 1970, is listed at Mach 2.34." },
