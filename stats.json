@@ -1,26 +1,35 @@
 {
  "items": {
   "dxHW0sJHBFI": {
-   "views": 1355,
-   "likes": 7,
-   "comments": 1,
+   "views": 1988,
+   "likes": 9,
+   "comments": 2,
    "top": [
     {
      "id": "UgxJystejow6Fo-Y28Z4AaABAg",
      "name": "@marksmadhousemetaphysicalm2938",
      "text": "Tacit Blue was a test article…the whole idea of stealth in the 1970s was unproven…that’s what that whole plane was about…it didn’t lose…it wasn’t meant as a weapon…it was meant to prove stealth was possible…",
      "date": "2026-12-25",
-     "likes": 0
+     "likes": 0,
+     "replies": [
+      {
+       "id": "UgxJystejow6Fo-Y28Z4AaABAg.Aep3PogaiHgAepIhV0ZUdq",
+       "name": "@MilitaryEngineered",
+       "text": "You're right, Tacit Blue was a test aircraft, and it did its job. The jet that lost in our title is the new one, Talon Blue. Tacit Blue is in the video because the two share so many ideas. Thanks for watching!",
+       "date": "2026-12-25",
+       "likes": 0
+      }
+     ]
     }
    ]
   },
   "3alXLCROSPs": {
-   "views": 3449,
-   "likes": 49,
+   "views": 6102,
+   "likes": 81,
    "comments": 0
   },
   "XI-OdG_SPwY": {
-   "views": 1219,
+   "views": 1226,
    "likes": 29,
    "comments": 0
   },
@@ -53,7 +62,7 @@
    ]
   },
   "SmBdJVguEHQ": {
-   "views": 1072,
+   "views": 1080,
    "likes": 6,
    "comments": 2,
    "top": [
@@ -111,7 +120,7 @@
    "comments": 0
   },
   "BNox6_6Boh8": {
-   "views": 50,
+   "views": 51,
    "likes": 3,
    "comments": 0
   },
@@ -141,7 +150,7 @@
    "comments": 0
   },
   "rawQ5PDIzek": {
-   "views": 153,
+   "views": 155,
    "likes": 1,
    "comments": 0
   },
@@ -171,6 +180,6 @@
    "comments": 0
   }
  },
- "subscribers": 21,
- "updated": "2026-12-25T01:24:35.739Z"
+ "subscribers": 26,
+ "updated": "2026-12-25T10:42:51.846Z"
 }
