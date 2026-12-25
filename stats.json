@@ -1,17 +1,26 @@
 {
  "items": {
   "dxHW0sJHBFI": {
-   "views": 153,
-   "likes": 2,
-   "comments": 0
+   "views": 1355,
+   "likes": 7,
+   "comments": 1,
+   "top": [
+    {
+     "id": "UgxJystejow6Fo-Y28Z4AaABAg",
+     "name": "@marksmadhousemetaphysicalm2938",
+     "text": "Tacit Blue was a test article…the whole idea of stealth in the 1970s was unproven…that’s what that whole plane was about…it didn’t lose…it wasn’t meant as a weapon…it was meant to prove stealth was possible…",
+     "date": "2026-12-25",
+     "likes": 0
+    }
+   ]
   },
   "3alXLCROSPs": {
-   "views": 1833,
-   "likes": 22,
+   "views": 3449,
+   "likes": 49,
    "comments": 0
   },
   "XI-OdG_SPwY": {
-   "views": 1216,
+   "views": 1219,
    "likes": 29,
    "comments": 0
   },
@@ -44,7 +53,7 @@
    ]
   },
   "SmBdJVguEHQ": {
-   "views": 1065,
+   "views": 1072,
    "likes": 6,
    "comments": 2,
    "top": [
@@ -132,7 +141,7 @@
    "comments": 0
   },
   "rawQ5PDIzek": {
-   "views": 152,
+   "views": 153,
    "likes": 1,
    "comments": 0
   },
@@ -162,6 +171,6 @@
    "comments": 0
   }
  },
- "subscribers": 19,
- "updated": "2026-12-24T18:51:00.547Z"
+ "subscribers": 21,
+ "updated": "2026-12-25T01:24:35.739Z"
 }
