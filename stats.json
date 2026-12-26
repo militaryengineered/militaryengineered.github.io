@@ -1,9 +1,9 @@
 {
  "items": {
   "dxHW0sJHBFI": {
-   "views": 2270,
+   "views": 2443,
    "likes": 9,
-   "comments": 3,
+   "comments": 4,
    "top": [
     {
      "id": "UgxJystejow6Fo-Y28Z4AaABAg",
@@ -25,28 +25,53 @@
        "text": "Didn’t NG also offer the YF-23 too…🤔 which would have been cooler too… hopefully the rumors are true and it ends up becoming the F-47 …",
        "date": "2026-12-25",
        "likes": 0
+      },
+      {
+       "id": "UgxJystejow6Fo-Y28Z4AaABAg.Aep3PogaiHgAes1VfLMDR7",
+       "name": "@MilitaryEngineered",
+       "text": "Yes, the YF-23 was Northrop's, built with McDonnell Douglas. It lost to the YF-22 in 1991, but unlike Talon Blue, it got to fly first. The F-47 is Boeing's jet though, so a YF-23 comeback looks unlikely. Would you want a full video on the YF-23?",
+       "date": "2026-12-26",
+       "likes": 0
       }
      ]
     }
    ]
   },
   "3alXLCROSPs": {
-   "views": 11410,
-   "likes": 112,
-   "comments": 0
+   "views": 13659,
+   "likes": 117,
+   "comments": 2,
+   "top": [
+    {
+     "id": "UgwEFPEUyoaf8QbpELV4AaABAg",
+     "name": "@droptableaccount1820",
+     "text": "We call that the \"cope slope.\"",
+     "date": "2026-12-26",
+     "likes": 0,
+     "replies": [
+      {
+       "id": "UgwEFPEUyoaf8QbpELV4AaABAg.Aes2HNDokdhAesJalpjyvg",
+       "name": "@MilitaryEngineered",
+       "text": "Ha, fair! It does cost you some takeoff weight. But a ramp has no moving parts, so there's not much to break. Catapult or cope slope: which would you pick?",
+       "date": "2026-12-26",
+       "likes": 0
+      }
+     ]
+    }
+   ]
   },
   "XI-OdG_SPwY": {
-   "views": 1248,
+   "views": 1260,
    "likes": 29,
    "comments": 0
   },
   "lAybCaAYg5U": {
-   "views": 602,
+   "views": 603,
    "likes": 9,
    "comments": 0
   },
   "P9LTWwHpuBI": {
-   "views": 1434,
+   "views": 1435,
    "likes": 27,
    "comments": 2,
    "top": [
@@ -69,7 +94,7 @@
    ]
   },
   "SmBdJVguEHQ": {
-   "views": 1088,
+   "views": 1100,
    "likes": 6,
    "comments": 2,
    "top": [
@@ -92,22 +117,22 @@
    ]
   },
   "orhzcoQ2a2w": {
-   "views": 30,
+   "views": 31,
    "likes": 1,
    "comments": 0
   },
   "T0rAkbrHmjs": {
-   "views": 1294,
+   "views": 1295,
    "likes": 18,
    "comments": 0
   },
   "AP6i3pd5wyo": {
-   "views": 946,
+   "views": 947,
    "likes": 19,
    "comments": 0
   },
   "LtJm9hqboyQ": {
-   "views": 1238,
+   "views": 1239,
    "likes": 24,
    "comments": 0
   },
@@ -188,5 +213,5 @@
   }
  },
  "subscribers": 26,
- "updated": "2026-12-26T01:16:17.040Z"
+ "updated": "2026-12-26T10:11:41.626Z"
 }
