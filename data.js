@@ -16,6 +16,28 @@ const MACHINES = [
 
 const VIDEOS = [
   {
+    id: "4IMBdA7RrgE",
+    title: "Why Does Britain Launch Jets Off a Ramp?",
+    date: "2026-12-29", length: "7:39", machines: ["f35", "carrier", "harrier"],
+    text: [
+      "An F-35B leaves Britain's aircraft carrier too slow for its wings to hold it up, and there is no catapult behind it. So what keeps it out of the water? The answer is a curved piece of steel, and a stretch of runway that nobody can see.",
+      "We look at why a jet that can hover still needs a run-up, how naval officer Doug Taylor worked out the ski-jump ramp in the 1970s, what happened when Britain tried to swap it for a magnetic catapult, the 2021 accident the ramp couldn't prevent, and why America flies the same jet without one.",
+      "Harrier, ships, ramps and Talon are our own models, so sizes and fine details are approximate. Everything marked “Illustration” is animation; the 1970s scenes use a modern ship to explain the idea.",
+    ],
+    chapters: [["0:00","A jet that runs out of ship"],["0:54","Why it can't just go straight up"],["1:44","A navy running out of deck"],["2:33","How a ramp makes the runway longer"],["3:34","The cheap test at Bedford"],["4:24","The ramp goes to sea"],["4:37","The £2 billion catapult"],["5:20","The jet that flies itself up the ramp"],["5:36","The day the ramp couldn't save it"],["6:19","Why America doesn't add one"],["7:02","What comes next"]],
+    sources: [
+      ["House of Lords, 16 December 1976, Sea Harrier ski-jump", "https://api.parliament.uk/historic-hansard/lords/1976/dec/16/sea-harrier-ski-jump"],
+      ["Bedford Aeronautical Heritage Group newsletter", "https://airsciences.org.uk/Bedford-Newsletters/BAHG-Newsletter-23.pdf"],
+      ["Navy Lookout, a history of the ski-jump", "https://www.navylookout.com/royal-navy-aircraft-carrier-ski-jumps-a-history/"],
+      ["National Audit Office, Carrier Strike, 2013", "https://www.nao.org.uk/wp-content/uploads/2013/05/10149-001-Carriers.Executive-summary.pdf"],
+      ["UK Government, the ramp on HMS Queen Elizabeth", "https://www.gov.uk/government/news/royal-navy-aircraft-carrier-ramping-up"],
+      ["Service Inquiry into the loss of F-35B ZM152", "https://assets.publishing.service.gov.uk/media/651d73e4e4e658001459d95d/Service_Inquiry_into_the_loss_of_F-35B_Lightning_ZM152__BK-18_.pdf"],
+      ["UK Defence Journal, how the F-35B uses a ramp", "https://ukdefencejournal.org.uk/lockheed-martin-details-f-35b-will-work-supercarrier-ski-jumps"],
+      ["USNI Proceedings, “Ski Jump into the Future”", "https://www.usni.org/magazines/proceedings/1995/september/ski-jump-future"],
+      ["Navy Lookout, the Talon launch planned for 2027", "https://www.navylookout.com/royal-navy-plans-to-launch-talon-jet-drone-from-carrier-in-2027/"],
+    ],
+  },
+  {
     id: "dxHW0sJHBFI",
     title: "Why Did This Stealth Jet Lose Before It Ever Flew?",
     date: "2026-12-24", length: "5:28", machines: ["talon", "carrier"],
@@ -117,6 +139,11 @@ const VIDEOS = [
 ];
 
 const SHORTS = [
+  { id: "QEHjknRL_l0", video: "4IMBdA7RrgE", date: "2026-12-31", seconds: 27, title: "Why Is Most of This Runway Made of Air?", text: "A ski-jump ramp throws a slow jet upward, so it keeps gaining speed before it can come down: about 250 feet of deck, then about 1,300 feet of nothing." },
+  { id: "k6Qu9ZiT0Do", video: "4IMBdA7RrgE", date: "2026-12-30", seconds: 28, title: "Why Doesn't America Use This Ramp?", text: "The US Navy tested ramps on land in the 1980s. One reason often given for its flat decks: a ramp would take up at least two helicopter spots." },
+  { id: "SnQquKfXBdE", video: "4IMBdA7RrgE", date: "2026-12-29", seconds: 36, title: "Why Can't This Jet Just Take Off Straight Up?", text: "The F-35B's lift system pushes with a little over 40,000 pounds, but a fully loaded jet can weigh close to 60,000." },
+  { id: "QYnvbjp9BB8", video: "dxHW0sJHBFI", date: "2026-12-28", seconds: 37, title: "Why Does This New Jet Look Like a 1982 Secret?", text: "Shovel nose, V tail, intake on its back. Talon Blue shares a lot with Tacit Blue, the secret jet nicknamed the Whale." },
+  { id: "yVeORaVhmnw", video: "dxHW0sJHBFI", date: "2026-12-26", seconds: 33, title: "Why Is This Jet's Intake on Its Back?", text: "A spinning engine fan is one of the worst things you can show a radar, so Talon Blue's own body hides it from the ground." },
   { id: "3alXLCROSPs", video: "dxHW0sJHBFI", date: "2026-12-24", seconds: 32, title: "How Do You Launch a Jet That's Too Slow to Fly?", text: "A ski-jump ramp can throw a jet into the air before its wings can hold it up. The Royal Navy plans to try it with Talon Blue." },
   { id: "XI-OdG_SPwY", video: "SmBdJVguEHQ", date: "2026-12-22", seconds: 42, title: "Why Can the F-35 Only Go Fast for Seconds?", text: "In 2011 tests, the F-35's stealth coating bubbled after repeated supersonic runs. So the jet flies on a timer at high speed." },
   { id: "lAybCaAYg5U", video: "SmBdJVguEHQ", date: "2026-12-19", seconds: 46, title: "Is This Bump Why the F-35 Is Slow?", text: "That bump in front of the F-35's intake replaces moving ramps and gaps with zero moving parts." },

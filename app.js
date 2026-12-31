@@ -1,3 +1,7 @@
+/* The site moved to Cloudflare; the old address sends visitors to the same page there. */
+const SITE = "https://militaryengineered.pages.dev/";
+if (location.hostname.endsWith("github.io")) location.replace(SITE + location.pathname.slice(1) + location.search + location.hash);
+
 /* Shared by every page: header, footer, cards, the Shorts window. Content lives in data.js. */
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
@@ -12,7 +16,7 @@ const embed = (id, t = 0) => `https://www.youtube-nocookie.com/embed/${id}?autop
 const fromDisk = location.protocol === "file:";
 const SUBSCRIBE = CHANNEL + "?sub_confirmation=1";
 
-/* Views, likes and comments come from stats.json, which GitHub refreshes from YouTube every 3 hours.
+/* Views, likes and comments come from stats.json, refreshed from YouTube every 3 hours (functions/stats.json.js on Cloudflare).
    Pages render first and the numbers fill in after; without them the site works as before. */
 let STATS = { items: {} };
 const statOf = id => STATS.items[id] || {};
@@ -21,9 +25,7 @@ const tally = (id, keys = ["views", "likes"]) => keys.filter(k => statOf(id)[k] 
 const nums = (id, keys) => `<span class="small mute nums" data-n="${id}"${keys ? ` data-k="${keys}"` : ""}>${tally(id, keys?.split(" "))}</span>`;
 const fillNums = () => document.querySelectorAll("[data-n]").forEach(e => e.textContent = tally(e.dataset.n, e.dataset.k?.split(" ")));
 const getStats = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject());
-const statsReady = (location.hostname.endsWith("github.io")
-  ? getStats("https://raw.githubusercontent.com/militaryengineered/militaryengineered.github.io/main/stats.json").catch(() => getStats("stats.json"))
-  : getStats("stats.json")).then(s => { STATS = s; fillNums(); return true; }, () => false);
+const statsReady = getStats("stats.json").then(s => { STATS = s; fillNums(); return true; }, () => false);
 
 /* Share buttons: the phone's share sheet where there is one, otherwise copy the link */
 document.addEventListener("click", async e => {
@@ -51,11 +53,11 @@ const MAG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke=
 const machine = k => `<img src="img/${k}.webp" width="640" height="360" alt="">`;
 
 {
-  const here = location.pathname.split("/").pop() || "index.html", tab = new URLSearchParams(location.search).get("show");
+  const here = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "") + ".html", tab = new URLSearchParams(location.search).get("show");
   const nav = [["library.html?show=videos","Videos"],["library.html?show=shorts","Shorts"],["library.html?show=chapters","Chapters"],["about.html","About"],["support.html","Support"]];
   $("#top").innerHTML = `<div class="wrap"><a class="logo" href="index.html">${LOGO}Military Engineered</a><nav aria-label="Main">${nav.map(([h, n]) =>
     `<a href="${h}"${(here.startsWith("library") && h.includes("show=" + tab)) || h === here ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav><a class="btn" href="${SUBSCRIBE}">Subscribe</a></div>`;
-  $("#foot").innerHTML = `<div class="wrap"><div><a class="logo" href="index.html">${LOGO}Military Engineered</a><p>Military tech, explained in 3D.<br>No hype, no politics, just the engineering.</p>${shares("https://militaryengineered.github.io/", "Military Engineered: war machines explained in 3D")}</div>
+  $("#foot").innerHTML = `<div class="wrap"><div><a class="logo" href="index.html">${LOGO}Military Engineered</a><p>Military tech, explained in 3D.<br>No hype, no politics, just the engineering.</p>${shares(SITE, "Military Engineered: war machines explained in 3D")}</div>
     <div><h2>Watch</h2><ul>${nav.slice(0, 3).map(([h, n]) => `<li><a href="${h}">${n}</a></li>`).join("")}</ul></div>
     <div><h2>Machines</h2><ul>${MACHINES.map(([k, n]) => `<li><a href="library.html?machine=${k}">${n}</a></li>`).join("")}</ul></div>
     <div><h2>Channel</h2><ul><li><a href="about.html">About</a></li><li><a href="${CHANNEL}">YouTube</a></li><li><a href="${SUBSCRIBE}">Subscribe</a></li><li><a href="support.html">Support</a></li></ul></div>
